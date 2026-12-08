@@ -114,9 +114,9 @@ class VideoPlayerServiceHandler extends BaseAudioHandler with SeekHandler {
       final tag = playOwner.tag;
       try {
         return switch (playOwner.type) {
-          UgcIntroController _ => Get.find<UgcIntroController>(tag: tag),
-          PgcIntroController _ => Get.find<PgcIntroController>(tag: tag),
-          LocalIntroController _ => Get.find<LocalIntroController>(tag: tag),
+          == UgcIntroController => Get.find<UgcIntroController>(tag: tag),
+          == PgcIntroController => Get.find<PgcIntroController>(tag: tag),
+          == LocalIntroController => Get.find<LocalIntroController>(tag: tag),
           _ => throw UnimplementedError(playOwner.type.toString()),
         };
       } catch (_) {
@@ -221,7 +221,7 @@ class VideoPlayerServiceHandler extends BaseAudioHandler with SeekHandler {
     );
   }
 
-void _updateState(
+  void _updateState(
     AudioProcessingState state,
     bool playing,
     bool isLive, {
