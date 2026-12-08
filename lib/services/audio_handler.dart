@@ -221,7 +221,7 @@ class VideoPlayerServiceHandler extends BaseAudioHandler with SeekHandler {
     );
   }
 
-  void _updateState(
+void _updateState(
     AudioProcessingState state,
     bool playing,
     bool isLive, {
@@ -239,7 +239,9 @@ class VideoPlayerServiceHandler extends BaseAudioHandler with SeekHandler {
           if (isLive) _dm else _fastForward,
         ],
         playing: playing,
-        systemActions: const {.seek},
+        systemActions: isLive
+            ? const {.seek}
+            : const {.seek, .skipToPrevious, .skipToNext},
       ),
     );
     if (Platform.isAndroid &&
